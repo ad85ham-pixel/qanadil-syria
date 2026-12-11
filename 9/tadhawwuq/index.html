@@ -183,10 +183,10 @@ body.inl .crumb{margin-bottom:8px}
 .cbox .cact .pri{background:var(--clay);border-color:var(--clay);color:#fff}
 .cbox small{color:var(--mut);display:block;margin-top:8px;font-size:13px}
 </style>
-<div id="cert" hidden role="dialog" aria-modal="true" aria-labelledby="ctl"><div class="cbox"><h3 id="ctl">🏅 شهادة التقدير</h3><label for="cname">اكتب اسمك كما تريده في الشهادة</label><input id="cname" maxlength="40" autocomplete="name" placeholder="اسم الطالب"><img id="cimg" alt="شهادة التقدير"><div class="cact"><button class="pri" id="csave">حفظ الشهادة / مشاركتها</button><button id="cclose">إغلاق</button></div><small>إن لم يعمل زر الحفظ، اضغط مطوّلًا على الشهادة واختر «حفظ الصورة».</small></div></div>
+<div id="cert" hidden role="dialog" aria-modal="true" aria-labelledby="ctl"><div class="cbox"><h3 id="ctl">🏅 شهادة التقدير</h3><label for="cname">اكتب اسمك كما تريده في الشهادة</label><input id="cname" maxlength="40" autocomplete="name" placeholder="اسم الطالب"><img id="cimg" alt="شهادة التقدير"><div class="cact"><button class="pri" id="csave">حفظ الشهادة / مشاركتها</button><button id="cclose">إغلاق</button></div><small>إن لم يعمل زر الحفظ، اضغط مطوّلًا على الشهادة واختر «حفظ الصورة».</small><p style="margin:10px 0 0;text-align:center"><a href="https://www.tiktok.com/@qnadeel_arabic" target="_blank" rel="noopener" data-goatcounter-click="tiktok" style="display:inline-flex;align-items:center;gap:8px;background:#12304F;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:8px 18px;min-height:40px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.68 5.68 0 0 0-.78-.05 5.7 5.7 0 0 0-5.69 5.69A5.7 5.7 0 0 0 9.86 21a5.7 5.7 0 0 0 5.69-5.7V9.01a7.35 7.35 0 0 0 4.29 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg><span>تابعنا على تيك توك</span><span dir="ltr" style="opacity:.8;font-weight:600">@qnadeel_arabic</span></a></p></div></div>
 <main id="view"></main>
 
-<footer style="text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 34px;border-top:1px solid var(--line);max-width:860px;margin:auto"><div style="font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--clay);line-height:1.4">أ. أدهم الزعبي</div><div>مع تمنياتي لك بالتوفيق والتفوق — قناديل الضاد</div><div style="margin-top:4px">المحتوى مبني على منهاج شهادة التعليم الأساسي</div></footer>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 34px;border-top:1px solid var(--line);max-width:860px;margin:auto"><div style="font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--clay);line-height:1.4">أ. أدهم الزعبي</div><div>مع تمنياتي لك بالتوفيق والتفوق — قناديل الضاد</div><div style="margin-top:4px">المحتوى مبني على منهاج شهادة التعليم الأساسي</div><p style="margin:14px 0 0"><a href="https://www.tiktok.com/@qnadeel_arabic" target="_blank" rel="noopener" data-goatcounter-click="tiktok" style="display:inline-flex;align-items:center;gap:8px;background:#12304F;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:8px 18px;min-height:40px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.68 5.68 0 0 0-.78-.05 5.7 5.7 0 0 0-5.69 5.69A5.7 5.7 0 0 0 9.86 21a5.7 5.7 0 0 0 5.69-5.7V9.01a7.35 7.35 0 0 0 4.29 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg><span>تابعنا على تيك توك</span><span dir="ltr" style="opacity:.8;font-weight:600">@qnadeel_arabic</span></a></p></footer>
 
 <script>
 {
@@ -333,7 +333,7 @@ const modal=document.getElementById("cert"),cv=document.createElement("canvas"),
 let certFor=null;
 function rate(p){return p>=.9?"ممتاز":p>=.8?"جيد جدًا":p>=.65?"جيد":p>=.5?"مقبول":"مشاركة"}
 function drawCert(){
- const W=1754,H=1240,x=cv.getContext("2d");cv.width=W;cv.height=H;
+ const W=1754,H=1240,FH=64,x=cv.getContext("2d");cv.width=W;cv.height=H+FH;
  let g,n,what;
  if(certFor==="all"){const T=totals();g=T[0];n=T[1];what=CFG.certAll}else{const t=+certFor;[g,n]=pts(t);what=(D[t].word||CFG.word)+" «"+D[t].title+"»"}
  const p=n?g/n:0,name=(nm.value||"").trim()||"اسم الطالب",cx=W/2;
@@ -379,6 +379,11 @@ function drawCert(){
  x.save();x.translate(cx,fy-6);x.fillStyle=GOLD;for(let k=0;k<24;k++){x.rotate(Math.PI/12);x.beginPath();x.moveTo(0,-74);x.lineTo(9,-60);x.lineTo(-9,-60);x.fill()}
  x.beginPath();x.arc(0,0,62,0,7);x.fill();x.fillStyle=NAVY;x.beginPath();x.arc(0,0,52,0,7);x.fill();x.restore();
  txt("قناديل",cx,fy-14,font(700,22),"#F0B89C");txt("الضاد",cx,fy+20,font(900,30),"#fff");
+ // شريط تيك توك
+ x.fillStyle="#12304F";x.fillRect(0,H-30,W,FH+30);
+ {const a="تابعنا على تيك توك:  ",b="@qnadeel_arabic",fa=font(700,30),fb=font(900,32);x.font=fa;const wa=x.measureText(a).width;x.font=fb;const wb=x.measureText(b).width;const s=cx+(wa+wb)/2,yy=H+18;
+ x.textAlign="right";x.direction="rtl";x.font=fa;x.fillStyle="#C9D7E4";x.fillText(a,s,yy);
+ x.direction="ltr";x.textAlign="left";x.font=fb;x.fillStyle="#F0B89C";x.fillText(b,s-wa-wb,yy);}
  img.src=cv.toDataURL("image/png");
 }
 function openCert(f){certFor=f;nm.value=st.name||"";modal.hidden=false;document.body.style.overflow="hidden";snd("win");
