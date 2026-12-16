@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-u
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script data-goatcounter="https://qnadeelsyria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+</style><script src="../../assets/qd.js"></script><script data-goatcounter="https://qnadeelsyria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 
 <style>
 .top{background:#0E1B2E;color:#fff;padding:18px max(5vw,16px) 20px;position:relative}
@@ -208,7 +208,8 @@ sb.addEventListener("click",()=>{mute=!mute;try{localStorage.setItem(KEY+"m",mut
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let st;try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(!st||st.v!==1)st={v:1,a:{},pos:{},name:""};st.rt=st.rt||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function qdDone(){if(cur==null||!window.QD)return;const m=D[cur].items.length;if(done(cur)!==m)return;st.rep=st.rep||{};if(st.rep[cur])return;st.rep[cur]=1;const[g,n]=pts(cur);QD.track("quiz_complete",{quiz:QD.page,lesson:D[cur].title,grade:rate(n?g/n:0)})}
+const save=()=>{qdDone();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const key=(t,i)=>t+"-"+i;
 let cur=null,qi=0,sel=null;
 const view=document.getElementById("view");
@@ -285,7 +286,7 @@ function lesson(){
  }
  view.innerHTML=h;total();
 }
-function go(t,q){cur=t;qi=q;sel=null;if(t!=null){st.pos[t]=q}save();document.body.classList.toggle('inl',t!=null);t==null?home():lesson();window.scrollTo({top:0})}
+function go(t,q){if(t!=null&&t!==cur&&window.QD)QD.track("quiz_start",{quiz:QD.page,lesson:D[t].title});cur=t;qi=q;sel=null;if(t!=null){st.pos[t]=q}save();document.body.classList.toggle('inl',t!=null);t==null?home():lesson();window.scrollTo({top:0})}
 function place(r,j){const it=D[cur].items[qi],k=key(cur,qi),s=st.a[k]||(st.a[k]={p:{},chk:false});if(s.chk)return;for(const x in s.p)if(s.p[x]===j)delete s.p[x];if(j==null)delete s.p[r];else s.p[r]=j;sel=null;save();snd("drop");lesson()}
 view.addEventListener("click",e=>{
  const b=e.target.closest("button,.chip,.box");if(!b||b.disabled)return;const d=b.dataset;
@@ -393,7 +394,7 @@ nm.addEventListener("input",()=>{st.name=nm.value;save();drawCert()});
 document.getElementById("cclose").addEventListener("click",closeCert);
 modal.addEventListener("click",e=>{if(e.target===modal)closeCert()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeCert()});
-document.getElementById("csave").addEventListener("click",()=>{
+document.getElementById("csave").addEventListener("click",()=>{if(window.QD)QD.track("cert_download",{quiz:QD.page,scope:certFor==="all"?"كامل":(D[certFor]&&D[certFor].title)||""});
  const fn="شهادة تقدير - "+((nm.value||"").trim()||"قناديل الضاد")+".png";
  cv.toBlob(b=>{if(!b)return;const f=new File([b],fn,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"شهادة تقدير"}).catch(()=>{});return}

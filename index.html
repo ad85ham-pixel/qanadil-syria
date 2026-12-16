@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://ad85ham-pixel.github.io/qanadil-syria/assets/logo.jpg">
 <meta name="theme-color" content="#0e1b2e">
 <link rel="icon" href="assets/icon.png">
-<script data-goatcounter="https://qnadeelsyria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/qd.js"></script><script data-goatcounter="https://qnadeelsyria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@ nav a:hover{background:rgba(255,255,255,.08);color:var(--gold2)}
       <a href="#about">عن المنصة</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
-    <a class="btn hwa" href="https://wa.me/963981486385">واتساب</a>
+    <a class="btn hwa" data-qd="whatsapp" data-qd-label="header" href="https://wa.me/963981486385">واتساب</a>
   </div>
 </header>
 
@@ -247,7 +247,7 @@ nav a:hover{background:rgba(255,255,255,.08);color:var(--gold2)}
   <div class="w">
     <h2>انضم إلينا اليوم</h2>
     <p>تابع جديد الاختبارات والمذكرات، واسألنا عن أي درس عبر واتساب.</p>
-    <a class="btn" id="joinBtn" href="https://wa.me/963981486385">راسلنا على واتساب</a>
+    <a class="btn" id="joinBtn" data-qd="whatsapp" data-qd-label="join" href="https://wa.me/963981486385">راسلنا على واتساب</a>
   </div>
 </section>
 
@@ -289,16 +289,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
 {
 const B='';
 const wa=t=>'https://wa.me/963981486385?text='+encodeURIComponent(t);
-const S=[
- {id:'9',n:'الصف التاسع',s:'شهادة التعليم الأساسي',q:[['qawaid','القواعد والصرف والإملاء',279],['tadhawwuq','التذوّق الجماليّ',169]],m:['memos/grade9-qawaid-tadhawwuq.pdf','مذكّرة القواعد والتذوّق الجماليّ',246,'m9.jpg']},
- {id:'12',n:'الثالث الثانوي الأدبي',s:'الشهادة الثانوية · الفرع الأدبي',q:[['qawaid','القواعد',271],['fanni','المستوى الفنّيّ',172]],m:['memos/grade12-qawaid-fanni.pdf','مذكّرة القواعد والمستوى الفنّيّ',128,'m12.jpg']},
- {id:'12-sci',n:'الثالث الثانوي العلمي',s:'الشهادة الثانوية · الفرع العلمي',q:[['qawaid','القواعد',263],['fanni','المستوى الفنّيّ',119]],m:['memos/grade12-sci-qawaid-fanni.pdf','مذكّرة القواعد والمستوى الفنّيّ',97,'m12s.jpg']}
-];
+const S=QD.catalog.map(c=>({id:c.id,n:c.name,s:c.cert,q:c.quizzes,m:[c.memo.file,c.memo.title,c.memo.pages,c.memo.cover]}));
 const u=(x,p)=>B+x.id+'/'+p;
-document.getElementById('stageList').innerHTML=S.map(x=>`<article class="stage"><div class="top"><small>${x.s}</small><h3>${x.n}</h3></div><div class="body">${x.q.map(([p,t,c])=>`<a class="lk" href="${u(x,p+'/')}">اختبار ${t}<em>${c} سؤالاً</em></a>`).join('')}<a class="lk pdf" href="${u(x,x.m[0])}">${x.m[1]}<em>PDF · ${x.m[2]} صفحة</em></a><a class="btn" href="${u(x,'')}">ادخل صفحة ${x.n}</a></div></article>`).join('');
+document.getElementById('stageList').innerHTML=S.map(x=>`<article class="stage"><div class="top"><small>${x.s}</small><h3>${x.n}</h3></div><div class="body">${x.q.map(([p,t,c])=>`<a class="lk" href="${u(x,p+'/')}">اختبار ${t}<em>${c} سؤالاً</em></a>`).join('')}<a class="lk pdf" data-qd="memo_download" data-qd-label="${x.id}" href="${u(x,x.m[0])}">${x.m[1]}<em>PDF · ${x.m[2]} صفحة</em></a><a class="btn" href="${u(x,'')}">ادخل صفحة ${x.n}</a></div></article>`).join('');
 const all=S.flatMap(x=>x.q.map(q=>[x,...q])),mx=Math.max(...all.map(a=>a[3]));
 document.getElementById('qzList').innerHTML=all.map(([x,p,t,c])=>`<a href="${u(x,p+'/')}"><small>${x.n}</small><h3>${t}</h3><div class="bar"><i style="width:${c/mx*100}%"></i></div><p>${c} سؤالاً · ابدأ الاختبار ←</p></a>`).join('');
-document.getElementById('mmList').innerHTML=S.map(x=>`<a href="${u(x,x.m[0])}"><div class="cv" style="background-image:url(assets/${x.m[3]})"></div><div class="t"><h3>${x.n}</h3><p>${x.m[1]} · ${x.m[2]} صفحة</p><b>تحميل PDF</b></div></a>`).join('');
+document.getElementById('mmList').innerHTML=S.map(x=>`<a data-qd="memo_download" data-qd-label="${x.id}" href="${u(x,x.m[0])}"><div class="cv" style="background-image:url(assets/${x.m[3]})"></div><div class="t"><h3>${x.n}</h3><p>${x.m[1]} · ${x.m[2]} صفحة</p><b>تحميل PDF</b></div></a>`).join('');
 const ic={
  q:'<rect x="6" y="4" width="36" height="40" rx="5" fill="#0e1b2e"/><path d="M14 16l4 4 8-8" stroke="#e2b23f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M14 30h20M14 36h14" stroke="#c9d3e6" stroke-width="3" stroke-linecap="round"/>',
  m:'<path d="M8 6h22l10 10v26H8z" fill="#e2b23f"/><path d="M30 6v10h10" fill="#b8862a"/><path d="M14 24h20M14 30h20M14 36h12" stroke="#0e1b2e" stroke-width="3" stroke-linecap="round"/>',
