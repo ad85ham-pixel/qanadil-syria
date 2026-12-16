@@ -208,7 +208,7 @@ sb.addEventListener("click",()=>{mute=!mute;try{localStorage.setItem(KEY+"m",mut
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let st;try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(!st||st.v!==1)st={v:1,a:{},pos:{},name:""};st.rt=st.rt||{};
-function qdDone(){if(cur==null||!window.QD)return;const m=D[cur].items.length;if(done(cur)!==m)return;st.rep=st.rep||{};if(st.rep[cur])return;st.rep[cur]=1;const[g,n]=pts(cur);QD.track("quiz_complete",{quiz:QD.page,lesson:D[cur].title,grade:rate(n?g/n:0)})}
+function qdDone(){if(cur==null||!window.QD)return;const m=D[cur].items.length;if(done(cur)!==m)return;st.rep=st.rep||{};if(st.rep[cur])return;st.rep[cur]=1;const[g,n]=pts(cur);QD.track("quiz_complete",{quiz:QD.page,lesson:D[cur].title,grade:rate(n?g/n:0)});QD.send("result",{quiz:QD.page,lesson:D[cur].title,g,n,grade:rate(n?g/n:0),name:st.name||QD.profile().name||""})}
 const save=()=>{qdDone();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const key=(t,i)=>t+"-"+i;
 let cur=null,qi=0,sel=null;

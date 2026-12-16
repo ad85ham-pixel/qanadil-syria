@@ -11,11 +11,16 @@
  *   cert_download  تحميل شهادة تقدير         {quiz, scope}
  *   memo_download  فتح/تنزيل مذكرة PDF       {label}
  *   whatsapp       نقر زر واتساب              {label}
+ *   register       تسجيل طالب جديد            {grade, gov}
+ *
+ * السجلات التفصيلية (التسجيل ونتيجة كل درس مع QD.uid) تذهب عبر QD.send إلى جدول Google Sheets.
  */
 (function () {
   const QD = (window.QD = window.QD || {});
   QD.version = 1;
   QD.endpoint = null; // مستقبلًا: رابط خادم المنصة لاستقبال الأحداث
+  // رابط Web App من Google Apps Script (docs/apps-script.gs) يكتب التسجيل والنتائج في جدول «طلاب قناديل الضاد»
+  QD.sheet = '';
 
   QD.catalog = [
     { id: '9', name: 'الصف التاسع', cert: 'شهادة التعليم الأساسي',
@@ -57,6 +62,22 @@
         navigator.sendBeacon(QD.endpoint, JSON.stringify({ name, data, uid, page: location.pathname, t: Date.now() }));
       } catch (e) {}
     }
+  };
+
+  // إرسال سجلّ إلى الجدول: type = register | result
+  QD.send = function (type, data) {
+    if (!QD.sheet) return Promise.resolve(false);
+    return fetch(QD.sheet, { method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type, uid, data: data || {} }) }).then(() => true, () => false);
+  };
+
+  // ملف الطالب على جهازه (يُملأ عند التسجيل)
+  QD.profile = function (v) {
+    try {
+      if (v) localStorage.setItem('qd_profile', JSON.stringify(v));
+      return JSON.parse(localStorage.getItem('qd_profile') || 'null') || {};
+    } catch (e) { return v || {}; }
   };
 
   // أي رابط عليه data-qd يُسجَّل تلقائيًا عند النقر
