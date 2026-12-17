@@ -354,7 +354,7 @@ const svc=[
 ];
 document.getElementById('svcList').innerHTML=svc.map(([k,h,p,e])=>`<div><svg viewBox="0 0 48 48" aria-hidden="true">${ic[k]}</svg><h3>${h} ${e?`<em>${e}</em>`:''}</h3><p>${p}</p></div>`).join('');
 
-const gov=['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','درعا','السويداء','القنيطرة','دير الزور','الرقة','الحسكة','خارج سوريا'];
+const gov=['إدلب','الحسكة','الرقة','السويداء','القنيطرة','اللاذقية','حلب','حماة','حمص','درعا','دمشق','دير الزور','ريف دمشق','طرطوس','خارج سوريا'];
 document.getElementById('r_gov').insertAdjacentHTML('beforeend',gov.map(g=>`<option>${g}</option>`).join(''));
 const box=document.getElementById('regBox'),fm=document.getElementById('regForm'),msg=document.getElementById('rmsg'),$=i=>document.getElementById(i);
 const thanks=n=>{box.innerHTML=`<div class="done"><h3 style="font-size:24px">أهلاً بك يا ${n.replace(/[&<>"']/g,'')} في قناديل الضاد</h3><p style="color:var(--mute)">تم تسجيلك. ابدأ الآن من صفّك في الأعلى، وبالتوفيق!</p><a class="btn" style="background:var(--gold);color:var(--navy)" href="#stages">اذهب إلى المراحل</a></div>`};
