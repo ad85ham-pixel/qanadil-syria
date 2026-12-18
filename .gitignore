@@ -1,0 +1,11 @@
+# ملفات سرية لا تُرفع أبدًا
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+# ملفات النظام
+.DS_Store
+Thumbs.db
+node_modules/
