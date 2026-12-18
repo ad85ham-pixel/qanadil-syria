@@ -20,7 +20,7 @@
   QD.version = 1;
   QD.endpoint = null; // مستقبلًا: رابط خادم المنصة لاستقبال الأحداث
   // رابط Web App من Google Apps Script (docs/apps-script.gs) يكتب التسجيل والنتائج في جدول «طلاب قناديل الضاد»
-  QD.sheet = '';
+  QD.sheet = 'https://script.google.com/macros/s/AKfycbwhP0VBuKL-V84ehk3Q1UpPOA28JXaCEJlUTXhe0hT4vEgbBc2HeYct9pF676XgFwEX/exec';
 
   QD.catalog = [
     { id: '9', name: 'الصف التاسع', cert: 'شهادة التعليم الأساسي',
